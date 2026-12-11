@@ -54,6 +54,8 @@
         "logo": "https://irthqatar.com/logo-mark.png",
         "image": "https://irthqatar.com/og-image.jpg",
         "email": "info@irthqatar.com",
+        "telephone": "+97455430613",
+        "sameAs": ["https://www.instagram.com/irthqatar/", "https://www.tiktok.com/@irthqatar"],
         "slogan": "تكمن في التفاصيل",
         "areaServed": [{"@type": "Country", "name": "Qatar"}, {"@type": "Place", "name": "GCC"}],
         "address": {"@type": "PostalAddress", "addressLocality": "Doha", "addressCountry": "QA"},
@@ -97,6 +99,12 @@
         transform: scale(0.85);
         transform-origin: center center;
       }
+      /* Footer: Instagram and TikTok links */
+      .footer-end { display: flex; flex-direction: column; gap: 0.9rem; align-items: flex-start; }
+      .footer-social { display: flex; align-items: center; gap: 0.5rem; }
+      .footer-social-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(197, 160, 89, 0.45); border-radius: 50%; color: var(--gold-bright, #d8b56a); transition: background 0.2s, color 0.2s; }
+      .footer-social-link:hover, .footer-social-link:focus-visible { background: var(--gold-bright, #d8b56a); color: var(--ink, #1a0a0e); }
+      .footer-handle { font-family: "Montserrat", sans-serif; font-size: 0.9rem; letter-spacing: 0.04em; color: #f2f4f6cc; margin-inline-start: 0.35rem; }
       /* Phones: centre the opening logo instead of pinning it to the right */
       @media (max-width: 640px) {
         .splash-brand {
