@@ -39,6 +39,8 @@ jobs:
           cp erth-company-profile.pdf irth-company-profile.pdf
           sed -i 's/erth-company-profile/irth-company-profile/g; s/ERTH/IRTH/g; s/Erth/Irth/g' $JS index.html sitemap.xml
           python ../scripts/irth_logo.py
+          # New photo for the Vision section
+          python ../scripts/vision_photo.py
           # Link-preview image + iPhone icon from the site's own artwork
           python ../scripts/make_social_images.py
           # Unknown addresses show the site instead of a GitHub error page
@@ -49,7 +51,9 @@ jobs:
           grep -q 'noValidate:!1' $JS
           grep -q '_honey:' $JS
           grep -q 'mailto:info@irthqatar.com' $JS
+          grep -q 'Cairo' index.html
           test -s og-image.jpg && test -s apple-touch-icon.png && test -s irth-company-profile.pdf
+          test -s profile-images/web/vision-stories-man.jpg
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
