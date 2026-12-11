@@ -43,6 +43,8 @@ jobs:
           python ../scripts/vision_photo.py
           # Looping video in the "Why choose us" section (once videos/why-us.mp4 is uploaded)
           python ../scripts/why_video.py
+          # Vertical hero video on phones (once videos/hero-mobile.mp4 is uploaded)
+          python ../scripts/hero_mobile.py
           # Link-preview image + iPhone icon from the site's own artwork
           python ../scripts/make_social_images.py
           # Unknown addresses show the site instead of a GitHub error page
