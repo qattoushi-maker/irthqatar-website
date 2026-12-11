@@ -6,10 +6,10 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <title>إرث للإعلام | IRTH MEDIA</title>
+    <title>إرث للإعلام | Irth Media — إنتاج إعلامي في قطر | Media Production Qatar</title>
     <meta
       name="description"
-      content="إرث للإعلام — IRTH MEDIA. إنتاج إعلامي متكامل في قطر ودول الخليج: تغطية الفعاليات، التصوير الفوتوغرافي والمرئي، المونتاج، وتصميم المحتوى. تكمن في التفاصيل."
+      content="إرث للإعلام (Irth Media) شركة إنتاج إعلامي متكامل في قطر والخليج: تغطية فعاليات، تصوير فوتوغرافي وفيديو، مونتاج وتصميم محتوى. Irth Media is a full-service media production company in Doha, Qatar: event coverage, photography, video production, editing and content design."
     />
     <link rel="canonical" href="https://irthqatar.com/" />
     <meta name="theme-color" content="#4a0a16" />
@@ -32,6 +32,7 @@
     <meta property="og:image:alt" content="إرث للإعلام — IRTH MEDIA" />
     <meta property="og:locale" content="ar_QA" />
     <meta property="og:locale:alternate" content="en_US" />
+    <meta name="application-name" content="Irth Media — إرث للإعلام" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="إرث للإعلام | IRTH MEDIA — إنتاج إعلامي متكامل" />
     <meta
@@ -45,19 +46,33 @@
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "إرث للإعلام",
-        "alternateName": ["IRTH MEDIA", "Irth for Media", "إرث للإعلام والخدمات"],
+        "alternateName": ["Irth Media", "IRTH MEDIA", "Irth for Media", "Irth for Media and Services", "Irth Qatar", "إرث للإعلام والخدمات", "إرث قطر", "Erth Media"],
+        "description": "شركة إنتاج إعلامي متكامل في قطر — Full-service media production company in Qatar: event coverage, photography, video, editing and content design.",
+        "knowsLanguage": ["ar", "en"],
+        "knowsAbout": ["Event coverage", "Photography", "Video production", "Video editing", "Content design", "Tourism video", "تغطية فعاليات", "تصوير فيديو", "إنتاج إعلامي"],
         "url": "https://irthqatar.com/",
         "logo": "https://irthqatar.com/logo-mark.png",
         "image": "https://irthqatar.com/og-image.jpg",
         "email": "info@irthqatar.com",
         "slogan": "تكمن في التفاصيل",
-        "areaServed": ["Qatar", "GCC"],
+        "areaServed": [{"@type": "Country", "name": "Qatar"}, {"@type": "Place", "name": "GCC"}],
+        "address": {"@type": "PostalAddress", "addressLocality": "Doha", "addressCountry": "QA"},
         "contactPoint": {
           "@type": "ContactPoint",
           "contactType": "customer service",
           "email": "info@irthqatar.com",
           "availableLanguage": ["Arabic", "English"]
         }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "إرث للإعلام",
+        "alternateName": ["Irth Media", "IRTH MEDIA", "Irth for Media"],
+        "url": "https://irthqatar.com/",
+        "inLanguage": ["ar", "en"]
       }
     </script>
 
@@ -81,6 +96,15 @@
       .splash-brand-img {
         transform: scale(0.85);
         transform-origin: center center;
+      }
+      /* Phones: centre the opening logo instead of pinning it to the right */
+      @media (max-width: 640px) {
+        .splash-brand {
+          left: 0 !important;
+          right: 0 !important;
+          margin-left: auto;
+          margin-right: auto;
+        }
       }
     </style>
   </head>
