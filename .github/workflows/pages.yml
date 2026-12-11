@@ -18,7 +18,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: touch irthqatar-website/.nojekyll
+      - name: Prepare site and fix contact form
+        run: |
+          cd irthqatar-website
+          touch .nojekyll
+          # Block empty form submissions (browser validation on)
+          sed -i 's/noValidate:!0/noValidate:!1/' assets/index-CWv_POVE.js
+          # Spam trap + email subject for FormSubmit
+          sed -i 's/company:p.get("company")/_honey:p.get("company"),_subject:"New message from irthqatar.com",_template:"table"/' assets/index-CWv_POVE.js
+          grep -q 'noValidate:!1' assets/index-CWv_POVE.js
+          grep -q '_honey:' assets/index-CWv_POVE.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
