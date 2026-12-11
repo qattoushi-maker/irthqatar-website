@@ -47,6 +47,8 @@ jobs:
           python ../scripts/hero_mobile.py
           # Bilingual page titles for search results
           python ../scripts/seo_title.py
+          # Instagram and TikTok links in the footer
+          python ../scripts/social_links.py
           # Link-preview image + iPhone icon from the site's own artwork
           python ../scripts/make_social_images.py
           # Unknown addresses show the site instead of a GitHub error page
