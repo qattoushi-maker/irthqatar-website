@@ -35,16 +35,21 @@ jobs:
           sed -i 's/sales@irthqa\.com/info@irthqatar.com/g' $JS
           # Clickable info@irthqatar.com under the location line in the contact section
           sed -i 's|g.jsx("p",{className:"contact-location",children:i("contactLocation")})|g.jsxs("p",{className:"contact-location",children:[i("contactLocation"),g.jsx("br",{}),g.jsx("a",{href:"mailto:info@irthqatar.com",dir:"ltr",style:{color:"inherit",textDecoration:"underline",textUnderlineOffset:"3px"},children:"info@irthqatar.com"})]})|' $JS
+          # Brand name: Erth -> Irth everywhere (text, page titles, profile file name)
+          cp erth-company-profile.pdf irth-company-profile.pdf
+          sed -i 's/erth-company-profile/irth-company-profile/g; s/ERTH/IRTH/g; s/Erth/Irth/g' $JS index.html sitemap.xml
+          python ../scripts/irth_logo.py
           # Link-preview image + iPhone icon from the site's own artwork
           python ../scripts/make_social_images.py
           # Unknown addresses show the site instead of a GitHub error page
           cp index.html 404.html
           # Fail the deploy if any fix did not apply
           ! grep -q 'sales@irthqa.com' $JS
+          ! grep -qi 'erth' $JS index.html sitemap.xml
           grep -q 'noValidate:!1' $JS
           grep -q '_honey:' $JS
           grep -q 'mailto:info@irthqatar.com' $JS
-          test -s og-image.jpg && test -s apple-touch-icon.png
+          test -s og-image.jpg && test -s apple-touch-icon.png && test -s irth-company-profile.pdf
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
