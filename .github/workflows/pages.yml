@@ -41,6 +41,8 @@ jobs:
           python ../scripts/irth_logo.py
           # New photo for the Vision section
           python ../scripts/vision_photo.py
+          # Looping video in the "Why choose us" section (once videos/why-us.mp4 is uploaded)
+          python ../scripts/why_video.py
           # Link-preview image + iPhone icon from the site's own artwork
           python ../scripts/make_social_images.py
           # Unknown addresses show the site instead of a GitHub error page
