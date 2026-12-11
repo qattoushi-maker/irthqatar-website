@@ -26,6 +26,9 @@ jobs:
           sed -i 's/noValidate:!0/noValidate:!1/' assets/index-CWv_POVE.js
           # Spam trap + email subject for FormSubmit
           sed -i 's/company:p.get("company")/_honey:p.get("company"),_subject:"New message from irthqatar.com",_template:"table"/' assets/index-CWv_POVE.js
+          # Fallback email in the form error message -> info@irthqatar.com
+          sed -i 's/sales@irthqa\.com/info@irthqatar.com/g' assets/index-CWv_POVE.js
+          ! grep -q 'sales@irthqa.com' assets/index-CWv_POVE.js
           grep -q 'noValidate:!1' assets/index-CWv_POVE.js
           grep -q '_honey:' assets/index-CWv_POVE.js
       - uses: actions/configure-pages@v5
