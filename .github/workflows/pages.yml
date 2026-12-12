@@ -51,6 +51,12 @@ jobs:
           python ../scripts/social_links.py
           # Link-preview image + iPhone icon from the site's own artwork
           python ../scripts/make_social_images.py
+          # Packages count 4 -> 5 and Arabic typo in "How we work" step 04
+          sed -i 's/stat4Num:"4"/stat4Num:"5"/g; s/ننّفذ/ننفّذ/g' $JS
+          # WhatsApp number under the email in the contact section
+          sed -i 's|children:"info@irthqatar.com"})]})|children:"info@irthqatar.com"}),g.jsx("br",{}),g.jsx("a",{href:"https://wa.me/97455430613",target:"_blank",rel:"noopener noreferrer",dir:"ltr",style:{color:"inherit",textDecoration:"underline",textUnderlineOffset:"3px"},children:"WhatsApp +974 5543 0613"})]})|' $JS
+          # Keep the email and WhatsApp links in normal case (not all capitals)
+          echo '.contact-location a{text-transform:none;letter-spacing:.02em}' >> assets/index-CY68h3_7.css
           # Unknown addresses show the site instead of a GitHub error page
           cp index.html 404.html
           # Fail the deploy if any fix did not apply
@@ -59,6 +65,8 @@ jobs:
           grep -q 'noValidate:!1' $JS
           grep -q '_honey:' $JS
           grep -q 'mailto:info@irthqatar.com' $JS
+          grep -q 'stat4Num:"5"' $JS
+          grep -q 'wa.me/97455430613' $JS
           grep -q 'Cairo' index.html
           test -s og-image.jpg && test -s apple-touch-icon.png && test -s irth-company-profile.pdf
           test -s profile-images/web/vision-stories-man.jpg
