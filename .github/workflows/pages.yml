@@ -59,6 +59,8 @@ jobs:
           echo '.contact-location a{text-transform:none;letter-spacing:.02em}' >> assets/index-CY68h3_7.css
           # Header: gold profile button + EN | ع language switch (option A)
           python ../scripts/header_option_a.py
+          # Logo in Google results + shorter Arabic title that Google shows in full
+          python ../scripts/google_search_fix.py
           # Unknown addresses show the site instead of a GitHub error page
           cp index.html 404.html
           # Fail the deploy if any fix did not apply
@@ -70,6 +72,7 @@ jobs:
           grep -q 'stat4Num:"5"' $JS
           grep -q 'wa.me/97455430613' $JS
           grep -q 'pd-icon' $JS
+          test -s favicon.ico && test -s favicon-96.png
           grep -q 'Cairo' index.html
           test -s og-image.jpg && test -s apple-touch-icon.png && test -s irth-company-profile.pdf
           test -s profile-images/web/vision-stories-man.jpg
