@@ -57,6 +57,8 @@ jobs:
           sed -i 's|children:"info@irthqatar.com"})]})|children:"info@irthqatar.com"}),g.jsx("br",{}),g.jsx("a",{href:"https://wa.me/97455430613",target:"_blank",rel:"noopener noreferrer",dir:"ltr",style:{color:"inherit",textDecoration:"underline",textUnderlineOffset:"3px"},children:"WhatsApp +974 5543 0613"})]})|' $JS
           # Keep the email and WhatsApp links in normal case (not all capitals)
           echo '.contact-location a{text-transform:none;letter-spacing:.02em}' >> assets/index-CY68h3_7.css
+          # Header: gold profile button + EN | ع language switch (option A)
+          python ../scripts/header_option_a.py
           # Unknown addresses show the site instead of a GitHub error page
           cp index.html 404.html
           # Fail the deploy if any fix did not apply
@@ -67,6 +69,7 @@ jobs:
           grep -q 'mailto:info@irthqatar.com' $JS
           grep -q 'stat4Num:"5"' $JS
           grep -q 'wa.me/97455430613' $JS
+          grep -q 'pd-icon' $JS
           grep -q 'Cairo' index.html
           test -s og-image.jpg && test -s apple-touch-icon.png && test -s irth-company-profile.pdf
           test -s profile-images/web/vision-stories-man.jpg
